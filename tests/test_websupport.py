@@ -67,6 +67,14 @@ def test_build(support):
     support.build()
 
 
+def test_custom_datadir(tmp_path):
+    datadir = tmp_path / 'custom-data'
+    support = WebSupport(builddir=tmp_path / 'build', datadir=datadir,
+                         storage=NullStorage())
+
+    assert support.outdir == support.datadir == datadir
+
+
 @skip_if_sqlalchemy_missing
 @with_support()
 def test_get_document(support):

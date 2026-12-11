@@ -50,8 +50,8 @@ class WebSupport:
         # directories
         self.srcdir = srcdir
         self.builddir = builddir
-        self.outdir = path.join(builddir, 'data')
-        self.datadir = datadir or self.outdir
+        self.datadir = datadir or path.join(builddir, 'data')
+        self.outdir = self.datadir
         self.staticdir = staticdir or path.join(self.builddir, 'static')
         self.doctreedir = doctreedir or path.join(self.builddir, 'doctrees')
         # web server virtual paths
@@ -115,7 +115,8 @@ class WebSupport:
             support.build()
 
         This will read reStructured text files from `srcdir`. Then it will
-        build the pickles and search index, placing them into `builddir`.
+        build the pickles and search index in `datadir`, which defaults
+        to the `data` subdirectory of `builddir`.
         It will also save node data to the database.
         """
         if not self.srcdir:
